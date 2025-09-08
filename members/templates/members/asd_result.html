@@ -1,0 +1,74 @@
+{% extends 'members/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header {% if result.prediction == 1 %}bg-danger{% else %}bg-success{% endif %} text-white">
+                <h4 class="mb-0"><i class="fas fa-chart-bar"></i> Prediction Results</h4>
+            </div>
+            <div class="card-body">
+                <div class="text-center mb-4">
+                    <div class="display-1">
+                        {% if result.prediction == 1 %}
+                        <i class="fas fa-exclamation-triangle text-danger"></i>
+                        {% else %}
+                        <i class="fas fa-check-circle text-success"></i>
+                        {% endif %}
+                    </div>
+                    <h2 class="{% if result.prediction == 1 %}text-danger{% else %}text-success{% endif %}">
+                        {{ result.message }}
+                    </h2>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card mb-3">
+                            <div class="card-header bg-info text-white">
+                                <i class="fas fa-percentage"></i> Probabilities
+                            </div>
+                            <div class="card-body">
+                                <div class="progress mb-2" style="height: 30px;">
+                                    <div class="progress-bar bg-success" 
+                                         style="width: {{ result.probability_non_asd|floatformat:2 }}%">
+                                        Non-ASD: {{ result.probability_non_asd|floatformat:4 }}
+                                    </div>
+                                </div>
+                                <div class="progress" style="height: 30px;">
+                                    <div class="progress-bar bg-danger" 
+                                         style="width: {{ result.probability_asd|floatformat:2 }}%">
+                                        ASD: {{ result.probability_asd|floatformat:4 }}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header bg-warning text-dark">
+                                <i class="fas fa-shield-alt"></i> Confidence Level
+                            </div>
+                            <div class="card-body text-center">
+                                <h3 class="
+                                    {% if result.confidence == 'High' %}text-success
+                                    {% elif result.confidence == 'Medium' %}text-warning
+                                    {% else %}text-danger{% endif %}">
+                                    {{ result.confidence }}
+                                </h3>
+                                <p class="text-muted">Prediction Confidence</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <a href="{% url 'asd_screening_form' %}" class="btn btn-primary">
+                        <i class="fas fa-redo"></i> New Screening
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

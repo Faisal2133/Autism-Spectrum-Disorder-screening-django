@@ -1,0 +1,92 @@
+{% extends 'members/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="fas fa-clipboard-list"></i> ASD Screening Questionnaire</h4>
+            </div>
+            <div class="card-body">
+                {% if error %}
+                <div class="alert alert-danger">
+                    <i class="fas fa-exclamation-triangle"></i> {{ error }}
+                </div>
+                {% endif %}
+
+                <form method="post" action="{% url 'predict_asd' %}">
+                    {% csrf_token %}
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Age</label>
+                            <input type="number" class="form-control" name="age" required min="1" max="100">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Gender</label>
+                            <select class="form-select" name="gender" required>
+                                <option value="1">Male</option>
+                                <option value="0">Female</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Screening Questions -->
+                    <h5 class="mt-4 mb-3">Screening Questions (0 = No, 1 = Yes)</h5>
+                    
+                    {% for i in "1234567890" %}
+                    <div class="row mb-2">
+                        <div class="col-md-8">
+                            <label class="form-label">Q{{ forloop.counter }} Score</label>
+                        </div>
+                        <div class="col-md-4">
+                            <select class="form-select" name="A{{ forloop.counter }}_Score" required>
+                                <option value="0">No</option>
+                                <option value="1">Yes</option>
+                            </select>
+                        </div>
+                    </div>
+                    {% endfor %}
+
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Jaundice at Birth?</label>
+                            <select class="form-select" name="jundice" required>
+                                <option value="0">No</option>
+                                <option value="1">Yes</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Family History of Autism?</label>
+                            <select class="form-select" name="austim" required>
+                                <option value="0">No</option>
+                                <option value="1">Yes</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Screening Result (0-10)</label>
+                            <input type="number" class="form-control" name="result" required min="0" max="10">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Used App Before?</label>
+                            <select class="form-select" name="used_app_before" required>
+                                <option value="0">No</option>
+                                <option value="1">Yes</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <button type="submit" class="btn btn-primary btn-lg w-100">
+                            <i class="fas fa-calculator"></i> Predict ASD
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
